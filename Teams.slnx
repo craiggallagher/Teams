@@ -4,5 +4,6 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="Team.Api/Team.Api.csproj" />
+  <Project Path="Teams.Contracts/Teams.Contracts.csproj" Id="6c5bc951-29cd-4c81-8955-1b3e77161b50" />
   <Project Path="Teams.Wpf/Teams.Wpf.csproj" />
 </Solution>
