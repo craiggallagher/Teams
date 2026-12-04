@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.Security.AccessControl;
 using Team.Api.Data;
-using Team.Api.DTOs;
+using Teams.Contracts.DTOs;
 using TeamEntity = Team.Api.Models.Team;
 
 namespace Team.Api.Controllers
@@ -29,7 +29,7 @@ namespace Team.Api.Controllers
                     Name = team.Name,
                     StadiumCapacity = team.StadiumCapacity,
                     EstablishedDate = team.EstablishedDate,
-                    CrestUrl = team.CrestUrl
+                    CrestImage = team.CrestImage
                 }).ToListAsync();
             return Ok(teams);
         }
@@ -48,21 +48,21 @@ namespace Team.Api.Controllers
                 Name = team.Name,
                 StadiumCapacity = team.StadiumCapacity,
                 EstablishedDate = team.EstablishedDate,
-                CrestUrl = team.CrestUrl
+                CrestImage = team.CrestImage
             };
             return Ok(teamDto);
         }
 
         [HttpPost]
 
-        public async Task<ActionResult<TeamDto>> CreateTeam(CreateTeamDto createTeamDto)
+        public async Task<ActionResult<TeamDto>> CreateTeam(SaveTeamDto createTeamDto)
         {
             var team = new TeamEntity
             {
                 Name = createTeamDto.Name,
                 StadiumCapacity = createTeamDto.StadiumCapacity,
                 EstablishedDate = createTeamDto.EstablishedDate,
-                CrestUrl = createTeamDto.CrestUrl
+                CrestImage = createTeamDto.CrestImage
             };
             _context.Teams.Add(team);
             await _context.SaveChangesAsync();
@@ -74,7 +74,7 @@ namespace Team.Api.Controllers
                 Name = team.Name,
                 StadiumCapacity = team.StadiumCapacity,
                 EstablishedDate = team.EstablishedDate,
-                CrestUrl = team.CrestUrl
+                CrestImage = team.CrestImage
             };
             return CreatedAtAction(nameof(GetTeam), new { id = team.Id }, teamDto);
         }
@@ -99,7 +99,7 @@ namespace Team.Api.Controllers
 
         [HttpPut("{id}")]
 
-        public async Task<ActionResult<TeamDto>> UpdateTeam(int id, UpdateTeamDto updateTeamDto)
+        public async Task<ActionResult<TeamDto>> UpdateTeam(int id, SaveTeamDto updateTeamDto)
         {
             
             var team = await _context.Teams.FindAsync(id);
@@ -112,7 +112,7 @@ namespace Team.Api.Controllers
             team.Name = updateTeamDto.Name;
             team.StadiumCapacity = updateTeamDto.StadiumCapacity; ;
             team.EstablishedDate = updateTeamDto.EstablishedDate;
-            team.CrestUrl = updateTeamDto.CrestUrl;
+            team.CrestImage = updateTeamDto.CrestImage;
 
             await _context.SaveChangesAsync();
             return NoContent(); 

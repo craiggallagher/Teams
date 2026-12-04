@@ -37,6 +37,8 @@ Shared DTOs in `Teams.Contracts` will ensure consistent data structures between 
 - [x] Custom DTO validation
 - [x] Shared contracts project
 - [x] Shared DTOs and validation rules
+- [x] PNG and JPEG image validation
+- [x] Maximum crest image size of 5 MB
 - [ ] WPF user interface
 - [ ] Connect WPF application to the API
 - [ ] Display club crests and team information

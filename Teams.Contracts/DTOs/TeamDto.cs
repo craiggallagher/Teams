@@ -4,12 +4,12 @@ using System.Text;
 
 namespace Teams.Contracts.DTOs
 {
-    internal class TeamDto
+    public class TeamDto
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public int StadiumCapacity { get; set; }
         public DateOnly EstablishedDate { get; set; }
-        public byte[]? CreestImage { get; set; }
+        public byte[]? CrestImage { get; set; }
     }
 }

@@ -6,7 +6,7 @@ using Teams.Contracts.Validation;
 
 namespace Teams.Contracts.DTOs
 {
-    internal class SaveTeamDto
+    public class SaveTeamDto
     {
         [Required]
         [StringLength(100, MinimumLength = 2)]
@@ -17,6 +17,8 @@ namespace Teams.Contracts.DTOs
 
         [EstablishedDate]
         public DateOnly EstablishedDate { get; set; }
-        public byte[]? CreestImage { get; set; }
+
+        [CrestImage]
+        public byte[]? CrestImage { get; set; }
     }
 }

@@ -30,9 +30,8 @@ namespace Team.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("CrestUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<byte[]>("CrestImage")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<DateOnly>("EstablishedDate")
                         .HasColumnType("date");
