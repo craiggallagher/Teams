@@ -1,8 +1,9 @@
+
 # Premier League Teams Manager
 
 A learning project built with .NET 10, ASP.NET Core Web API, WPF and Entity Framework Core.
 
-The application will allow users to manage Premier League football teams, including their stadium capacity, establishment date and club crest.
+The application allows users to manage Premier League football teams, including their stadium capacity, establishment date and club crest.
 
 ## Technologies
 
@@ -13,6 +14,8 @@ The application will allow users to manage Premier League football teams, includ
 - SQL Server LocalDB
 - CommunityToolkit.Mvvm
 - WPF UI
+- Microsoft.Extensions.DependencyInjection
+- HttpClient
 
 ## Project Structure
 
@@ -22,11 +25,15 @@ The application will allow users to manage Premier League football teams, includ
 
 ## Architecture
 
-The WPF application will communicate with the ASP.NET Core Web API over HTTP. The API will handle data operations and use Entity Framework Core to persist team information in SQL Server LocalDB.
+The WPF application communicates with the ASP.NET Core Web API over HTTP. The API handles data operations and uses Entity Framework Core to persist team information in SQL Server LocalDB.
 
-Shared DTOs in `Teams.Contracts` will ensure consistent data structures between the API and WPF application.
+Shared DTOs in `Teams.Contracts` ensure consistent data structures between the API and WPF application.
+
+The WPF application uses the MVVM pattern with CommunityToolkit.Mvvm. Dependency injection is used to manage application services and their dependencies.
 
 ## Planned Features
+
+### API and Database
 
 - [x] SQL Server database setup
 - [x] Team entity and database migrations
@@ -37,20 +44,38 @@ Shared DTOs in `Teams.Contracts` will ensure consistent data structures between 
 - [x] Custom DTO validation
 - [x] Shared contracts project
 - [x] Shared DTOs and validation rules
+- [x] Store crest images as binary data
 - [x] PNG and JPEG image validation
 - [x] Maximum crest image size of 5 MB
-- [ ] WPF user interface
+
+### WPF Application
+
+- [x] WPF application setup
+- [x] WPF UI library integration
+- [x] MVVM setup using CommunityToolkit.Mvvm
+- [x] Basic team list and selection
+- [x] Add and remove team commands (temporary test data)
+- [x] Image picker using Windows file dialog
+- [x] PNG and JPEG file selection
+- [x] Display selected crest image preview
+- [x] Read selected image into byte array
+- [x] Dependency injection setup
+- [x] API service foundation using HttpClient
+- [ ] Complete dependency injection and window/ViewModel integration
 - [ ] Connect WPF application to the API
-- [ ] Display club crests and team information
+- [ ] Retrieve and display teams from the database
 - [ ] Add and edit teams through the WPF application
-- [ ] Select club crest images from the local device
-- [ ] Store and retrieve club crest image data through the API
+- [ ] Delete teams through the WPF application
+- [ ] Upload and store club crest images through the API
+- [ ] Display retrieved club crest images
 
 ## Data Storage
 
-Team information will be stored in SQL Server LocalDB using Entity Framework Core.
+Team information is stored in SQL Server LocalDB using Entity Framework Core.
 
-Club crests will be stored as image data rather than URLs, allowing users to select images directly from their local device.
+Club crests are stored as binary image data (`varbinary(max)`) rather than URLs.
+
+Supported image formats are PNG and JPEG, with a maximum file size of 5 MB.
 
 ## Getting Started
 

@@ -2,11 +2,20 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using Teams.Desktop.Services;
 
 namespace Teams.Desktop.ViewModels
 {
     public partial class TeamsViewModel : ObservableObject
-    {
+    {   
+        private readonly ImagePickerService _imagePickerService= new();
+
+        [ObservableProperty]
+        private string? _selectedImagePath;
+
+        [ObservableProperty]
+        private byte[]? _selectedImageData;
+
         [ObservableProperty]
         private string _pageTitle = "Premier League Teams";
 
@@ -45,6 +54,24 @@ namespace Teams.Desktop.ViewModels
             }
         }
 
-        
+        [RelayCommand]
+        private void SelectImage()
+        {
+            SelectedImagePath = _imagePickerService.PickImage();
+
+            if (SelectedImagePath is not null)
+            {
+                SelectedImageData = _imagePickerService.ReadImage(SelectedImagePath);
+            }
+
+            else
+            {
+                SelectedImageData = null;
+            }
+
+
+        }
+
+
     }
 }
